@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerverolandia · Cita previa: antes y después</title>
+  <meta name="description" content="Rediseño del portal de cita previa del Ayuntamiento de Cerverolandia (ficticio): siete problemas de usabilidad y accesibilidad, cada uno con su versión anterior y su versión nueva para probar.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 6v9c0 7.5 5 12.7 12 15 7-2.3 12-7.5 12-15V6z' fill='%230B5D4B'/%3E%3Cpath d='M21 12.2a6 6 0 1 0 0 7.6' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('cerverolandia-tema');
+        if (t === 'auto' || t === 'claro' || t === 'oscuro') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) { /* sin almacenamiento: se queda en automático */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#inicio">
+        <svg class="brand-logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+          <path d="M16 2 4 6v9c0 7.5 5 12.7 12 15 7-2.3 12-7.5 12-15V6z" fill="currentColor"/>
+          <path d="M21 12.2a6 6 0 1 0 0 7.6" fill="none" stroke="var(--on-primary)" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-t">Cerverolandia<small>Sede electrónica</small></span>
+      </a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg>
+        <span>Menú</span>
+      </button>
+      <nav id="nav" class="nav" aria-label="Principal">
+        <ul>
+          <li><a href="#resumen">Resumen</a></li>
+          <li><a href="#casos">Casos</a></li>
+          <li><a href="#metodo">Método</a></li>
+          <li><a href="#test">Test</a></li>
+          <li><a href="#wireframes">Bocetos</a></li>
+        </ul>
+        <fieldset class="tema">
+          <legend>Tema</legend>
+          <label><input type="radio" name="tema" value="auto" checked><span>Auto</span></label>
+          <label><input type="radio" name="tema" value="claro"><span>Claro</span></label>
+          <label><input type="radio" name="tema" value="oscuro"><span>Oscuro</span></label>
+        </fieldset>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="inicio" aria-labelledby="h-inicio">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <p class="eyebrow">Ayuntamiento de Cerverolandia · proyecto de usabilidad</p>
+          <h1 id="h-inicio">Pedir cita previa tiene que ser fácil para todos</h1>
+          <p class="lead">El portal de cita previa perdía a 4 de cada 10 personas antes de terminar. Aquí tienes los siete problemas que encontró el estudio, la versión anterior y la nueva, para que pruebes las dos.</p>
+          <p class="hero-cta">
+            <a class="btn btn-primary" href="#casos">Ver los 7 casos</a>
+            <a class="btn btn-sec" href="#metodo">Ver el método</a>
+          </p>
+        </div>
+        <ul class="kpis" aria-label="Datos clave del estudio">
+          <li><strong>38 %</strong><span>de abandono en el portal anterior</span></li>
+          <li><strong>15 %</strong><span>objetivo de abandono tras el rediseño</span></li>
+          <li><strong>7</strong><span>problemas, cada uno con su solución</span></li>
+          <li><strong>15 %</strong><span>de las personas usuarias tiene más de 65 años</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="resumen" aria-labelledby="h-resumen">
+      <div class="wrap">
+        <h2 id="h-resumen">Resumen: de qué problema a qué solución</h2>
+        <p class="intro">Los datos del estudio salen de 40 personas usuarias y de la analítica del portal. El 15 % de abandono es un objetivo que se comprobará con el test de usabilidad, no un resultado ya medido.</p>
+        <table class="tabla">
+          <caption class="sr">Los siete problemas detectados y su solución</caption>
+          <thead>
+            <tr><th scope="col">Caso</th><th scope="col">Antes</th><th scope="col">Después</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><a href="#caso-1">1 · Identificación</a></th><td data-label="Antes">Tres opciones al mismo nivel y con textos técnicos</td><td data-label="Después">Una opción recomendada y el resto plegado, en lenguaje claro</td></tr>
+            <tr><th scope="row"><a href="#caso-2">2 · Error de certificado</a></th><td data-label="Antes">«Error 0x80092013» sin ninguna acción posible</td><td data-label="Después">Qué ha pasado, tres salidas y un teléfono</td></tr>
+            <tr><th scope="row"><a href="#caso-3">3 · Calendario</a></th><td data-label="Antes">60 huecos en una lista larga; los días sin citas no se distinguen</td><td data-label="Después">Calendario mensual con huecos por día y horas agrupadas</td></tr>
+            <tr><th scope="row"><a href="#caso-4">4 · Botones</a></th><td data-label="Antes">Confirmar y Cancelar iguales y pegados; cancelar sin preguntar</td><td data-label="Después">Jerarquía clara, separación y diálogo de confirmación</td></tr>
+            <tr><th scope="row"><a href="#caso-5">5 · Pie en móvil</a></th><td data-label="Antes">Enlaces de 12 px muy juntos</td><td data-label="Después">Enlaces de 44 px de alto con 8 px de separación</td></tr>
+            <tr><th scope="row"><a href="#caso-6">6 · Justificante</a></th><td data-label="Antes">Solo «Operación realizada»</td><td data-label="Después">Justificante con código, descarga, calendario y correo</td></tr>
+            <tr><th scope="row"><a href="#caso-7">7 · Lector de pantalla</a></th><td data-label="Antes">Los errores del formulario no se anuncian</td><td data-label="Después">Resumen con foco, campos asociados y mensajes anunciados</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="casos" aria-labelledby="h-casos">
+      <div class="wrap">
+        <h2 id="h-casos">Los siete casos, antes y después</h2>
+        <p class="intro">En pantallas grandes se ven las dos versiones lado a lado. En el móvil, usa los botones <strong>Antes</strong> y <strong>Después</strong> de cada caso. Las dos versiones se pueden probar.</p>
+
+        <!-- CASO 1 -->
+        <article class="caso" id="caso-1" aria-labelledby="t1">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 1 de 7</p>
+            <h3 id="t1">Identificación: tres opciones iguales y con textos técnicos</h3>
+            <p class="dato">El 38 % abandona antes de terminar y la mayoría se va en este paso.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 2 · Lenguaje del usuario</li>
+              <li>Nielsen 8 · Diseño minimalista</li>
+              <li>Ley de Hick</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 1">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> Tres métodos al mismo nivel</h4>
+              <div class="old" id="id-antes">
+                <p class="old-h">Identificación</p>
+                <p class="old-s">Seleccione el método de autenticación:</p>
+                <button type="button" class="old-opt" data-id="cert">Certificado digital X.509 (FNMT/AC) mediante AutoFirma</button>
+                <button type="button" class="old-opt" data-id="clave">Cl@ve PIN / Cl@ve Permanente (SAML 2.0)</button>
+                <button type="button" class="old-opt" data-id="user">Usuario/contraseña (credenciales locales)</button>
+                <p class="old-out"></p>
+              </div>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 1">
+              <h4 class="panel-t"><span class="badge good">Después</span> Un camino recomendado</h4>
+              <div class="new" id="id-despues">
+                <p class="q">¿Cómo quieres entrar?</p>
+                <button type="button" class="btn btn-primary btn-lg" data-id="clave">
+                  Entrar con Cl@ve
+                  <small>Recomendado · Con tu móvil, sin instalar nada</small>
+                </button>
+                <details class="otras">
+                  <summary>Otras formas de entrar</summary>
+                  <div class="otras-in">
+                    <button type="button" class="btn btn-sec btn-lg" data-id="cert">
+                      Con certificado digital o DNI electrónico
+                      <small>Tiene que estar instalado en este equipo</small>
+                    </button>
+                    <button type="button" class="btn btn-sec btn-lg" data-id="user">Con usuario y contraseña de Cerverolandia</button>
+                  </div>
+                </details>
+                <p class="status" role="status"></p>
+              </div>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Menos decisiones.</strong> De tres opciones al mismo nivel se pasa a una recomendada y dos plegadas.</li>
+              <li><strong>Textos del día a día.</strong> Se quitan «X.509», «SAML 2.0» y «credenciales locales».</li>
+              <li><strong>Pistas útiles.</strong> Cada método dice qué necesitas para usarlo.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASO 2 -->
+        <article class="caso" id="caso-2" aria-labelledby="t2">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 2 de 7</p>
+            <h3 id="t2">Error del certificado: un código sin salida</h3>
+            <p class="dato">Si falla el certificado aparece «Error 0x80092013: revocation server offline» y nada más.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 9 · Recuperarse de los errores</li>
+              <li>Nielsen 10 · Ayuda</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 2">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> Un código técnico</h4>
+              <div class="old" id="err-antes">
+                <p class="old-h">Identificación con certificado</p>
+                <p class="old-err">Error 0x80092013: revocation server offline</p>
+                <button type="button" class="old-btn">Aceptar</button>
+              </div>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 2">
+              <h4 class="panel-t"><span class="badge good">Después</span> Causa, salidas y ayuda</h4>
+              <div class="new" id="err-despues">
+                <div class="err-card">
+                  <p class="err-t">No hemos podido comprobar tu certificado</p>
+                  <p><strong>Qué ha pasado.</strong> El servicio que valida los certificados no responde en este momento. Tu certificado no tiene por qué estar mal.</p>
+                  <p><strong>Qué puedes hacer.</strong></p>
+                  <div class="acciones">
+                    <button type="button" class="btn btn-primary" id="err-retry">Probar de nuevo</button>
+                    <button type="button" class="btn btn-sec">Entrar con Cl@ve</button>
+                    <button type="button" class="btn btn-sec">Entrar con usuario y contraseña</button>
+                  </div>
+                  <p class="tel">¿Sigues sin poder? Llama al <strong>900 123 456</strong> (de lunes a viernes, de 9:00 a 14:00).</p>
+                  <details class="tecnico">
+                    <summary>Detalles técnicos para soporte</summary>
+                    <p><code>Error 0x80092013: revocation server offline</code></p>
+                  </details>
+                </div>
+                <p class="status" id="err-status" role="status"></p>
+              </div>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Mensaje claro.</strong> Dice qué ha pasado y que el fallo no es de la persona usuaria.</li>
+              <li><strong>Tres salidas.</strong> Reintentar, cambiar de método o llamar por teléfono.</li>
+              <li><strong>El código se queda.</strong> Pasa a un detalle plegado, útil para soporte.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASO 3 -->
+        <article class="caso" id="caso-3" aria-labelledby="t3">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 3 de 7</p>
+            <h3 id="t3">Calendario: 60 huecos en una lista y días que no se distinguen</h3>
+            <p class="dato">Los días sin citas se ven igual que los que sí tienen y hay que desplazarse mucho.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 1 · Estado visible</li>
+              <li>Nielsen 6 · Reconocer antes que recordar</li>
+              <li>WCAG 1.4.1 · Uso del color</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 3">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> <span id="cal-count">60</span> huecos en una lista</h4>
+              <div class="old">
+                <p class="old-h">Seleccione fecha y hora</p>
+                <section class="old-list" id="cal-lista" aria-label="Lista de huecos, desplazable" tabindex="0"></section>
+                <p class="old-out" id="cal-old-out"></p>
+              </div>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 3">
+              <h4 class="panel-t"><span class="badge good">Después</span> Calendario por meses</h4>
+              <div class="new">
+                <div class="cal" id="cal">
+                  <div class="cal-top">
+                    <button type="button" class="cal-nav" id="cal-prev" aria-label="Mes anterior">‹</button>
+                    <p class="mes" id="cal-mes" aria-live="polite"></p>
+                    <button type="button" class="cal-nav" id="cal-next" aria-label="Mes siguiente">›</button>
+                  </div>
+                  <div class="cal-dow" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+                  <div class="cal-grid" id="cal-grid" role="group" aria-label="Días del mes"></div>
+                </div>
+                <ul class="leyenda" aria-label="Leyenda del calendario">
+                  <li><span class="muestra m-libre">8</span> Con huecos libres (el número son los huecos)</li>
+                  <li><span class="muestra m-pocos">2</span> Quedan pocos huecos</li>
+                  <li><span class="muestra m-sin">—</span> Sin citas</li>
+                </ul>
+                <div id="slots"></div>
+                <p class="status" id="cal-status" role="status">Elige un día con huecos libres.</p>
+              </div>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Se ve qué días tienen citas.</strong> Cada día muestra cuántos huecos quedan, y los días sin citas llevan rayado y un guion, no solo un color.</li>
+              <li><strong>Menos que recorrer.</strong> Primero eliges día y después hora, con la mañana y la tarde separadas.</li>
+              <li><strong>Teclado completo.</strong> Las flechas mueven entre días y Inicio y Fin saltan al primer y al último día.</li>
+              <li><strong>Sin scroll lateral.</strong> Las siete columnas caben en un móvil de 320 px.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASO 4 -->
+        <article class="caso" id="caso-4" aria-labelledby="t4">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 4 de 7</p>
+            <h3 id="t4">Botones: Confirmar y Cancelar iguales, pegados y sin red</h3>
+            <p class="dato">Cancelar cierra el trámite sin pedir confirmación.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 3 · Control y libertad</li>
+              <li>Nielsen 5 · Prevención de errores</li>
+              <li>Ley de Fitts</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 4">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> Dos botones idénticos y pegados</h4>
+              <div class="old" id="bt-antes">
+                <p class="old-h">Confirmar cita</p>
+                <p class="old-s">Fecha: <span data-cita="corta">lun 14/12</span> · <span data-cita="hora">10:30</span> · Empadronamiento</p>
+                <div class="old-btns">
+                  <button type="button" class="old-btn" data-a="ok">Confirmar</button><button type="button" class="old-btn" data-a="cancel">Cancelar</button>
+                </div>
+                <p class="old-out"></p>
+                <button type="button" class="old-link" hidden>Volver a probar</button>
+              </div>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 4">
+              <h4 class="panel-t"><span class="badge good">Después</span> Jerarquía, separación y confirmación</h4>
+              <div class="new" id="bt-despues">
+                <p class="q">Revisa y confirma tu cita</p>
+                <dl class="resumen-cita">
+                  <div><dt>Trámite</dt><dd>Empadronamiento</dd></div>
+                  <div><dt>Día</dt><dd data-cita="fecha">lunes 14 de diciembre</dd></div>
+                  <div><dt>Hora</dt><dd data-cita="hora">10:30</dd></div>
+                </dl>
+                <div class="btns" id="bt-btns">
+                  <button type="button" class="btn btn-primary btn-lg" data-a="ok">Confirmar cita</button>
+                  <button type="button" class="btn btn-link" data-a="cancel">Cancelar la cita</button>
+                </div>
+                <p class="status" id="bt-status" role="status"></p>
+                <button type="button" class="btn btn-sec" id="bt-reset" hidden>Volver a probar</button>
+                <dialog id="dlg-cancel" aria-labelledby="dc-t">
+                  <form method="dialog">
+                    <p class="q" id="dc-t">¿Quieres cancelar la cita?</p>
+                    <p>Perderás el hueco que has elegido. Podrás pedir otra cita cuando quieras.</p>
+                    <div class="btns">
+                      <button type="submit" value="volver" class="btn btn-primary">No, volver a mi cita</button>
+                      <button type="submit" value="cancelar" class="btn btn-danger">Sí, cancelar la cita</button>
+                    </div>
+                  </form>
+                </dialog>
+              </div>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Una acción principal.</strong> Confirmar es un botón relleno, de 48 px de alto y de ancho completo en el móvil.</li>
+              <li><strong>La acción secundaria se nota menos.</strong> Cancelar es un enlace de texto, separado 16 px de Confirmar.</li>
+              <li><strong>Red de seguridad.</strong> Cancelar abre un diálogo que pregunta antes, con «No, volver» como opción por defecto.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASO 5 -->
+        <article class="caso" id="caso-5" aria-labelledby="t5">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 5 de 7</p>
+            <h3 id="t5">Pie de página en móvil: enlaces de 12 px muy juntos</h3>
+            <p class="dato">Es fácil pulsar el enlace equivocado, sobre todo con dedos grandes o con temblor.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 5 · Prevención de errores</li>
+              <li>Ley de Fitts</li>
+              <li>WCAG 2.5.8 · Tamaño del objetivo</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 5">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> 12 px y 2 px de separación</h4>
+              <div class="phone">
+                <div class="old">
+                  <ul class="old-foot" id="pie-antes">
+                    <li><a href="#caso-5" data-demo="Aviso legal">Aviso legal</a></li>
+                    <li><a href="#caso-5" data-demo="Accesibilidad">Accesibilidad</a></li>
+                    <li><a href="#caso-5" data-demo="Privacidad">Privacidad</a></li>
+                    <li><a href="#caso-5" data-demo="Ayuda">Ayuda</a></li>
+                  </ul>
+                  <p class="old-out" id="pie-old-out"></p>
+                </div>
+              </div>
+              <p class="medida" id="medida-antes">Medida en tu pantalla: sin calcular</p>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 5">
+              <h4 class="panel-t"><span class="badge good">Después</span> 44 px de alto y 8 px de separación</h4>
+              <div class="phone">
+                <div class="new">
+                  <ul class="foot" id="pie-despues">
+                    <li><a href="#caso-5" data-demo="Aviso legal">Aviso legal</a></li>
+                    <li><a href="#caso-5" data-demo="Accesibilidad">Accesibilidad</a></li>
+                    <li><a href="#caso-5" data-demo="Privacidad">Privacidad</a></li>
+                    <li><a href="#caso-5" data-demo="Ayuda">Ayuda</a></li>
+                  </ul>
+                  <p class="status" id="pie-status" role="status"></p>
+                </div>
+              </div>
+              <p class="medida" id="medida-despues">Medida en tu pantalla: sin calcular</p>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Objetivos de 44 px de alto.</strong> Cumple el mínimo de 24 px de WCAG 2.2 (nivel AA) y llega al recomendado de 44 px.</li>
+              <li><strong>8 px entre enlaces.</strong> Un toque algo desviado ya no activa el vecino.</li>
+              <li><strong>Letra de 16 px.</strong> Se lee sin ampliar la pantalla.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASO 6 -->
+        <article class="caso" id="caso-6" aria-labelledby="t6">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 6 de 7</p>
+            <h3 id="t6">Confirmación: un texto y nada más</h3>
+            <p class="dato">Tras confirmar solo aparece «Operación realizada». No hay justificante ni correo.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 1 · Estado visible</li>
+              <li>Nielsen 10 · Ayuda y documentación</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 6">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> Sin ninguna prueba</h4>
+              <div class="old" id="rc-antes">
+                <p class="old-ok">Operación realizada</p>
+              </div>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 6">
+              <h4 class="panel-t"><span class="badge good">Después</span> Justificante completo</h4>
+              <div class="new" id="rc-despues">
+                <div class="receipt">
+                  <p class="rc-t">
+                    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="var(--ok)"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Cita confirmada
+                  </p>
+                  <dl class="rc-dl">
+                    <div><dt>Código</dt><dd><code data-cita="codigo">CER-20261214-1030</code></dd></div>
+                    <div><dt>Trámite</dt><dd>Empadronamiento</dd></div>
+                    <div><dt>Día</dt><dd data-cita="fecha">lunes 14 de diciembre de 2026</dd></div>
+                    <div><dt>Hora</dt><dd data-cita="hora">10:30</dd></div>
+                    <div><dt>Lugar</dt><dd>Oficina de Atención Ciudadana, Plaza Mayor 1</dd></div>
+                  </dl>
+                  <p class="hint">Guarda el código: lo necesitarás para cambiar o cancelar la cita.</p>
+                  <div class="acciones">
+                    <button type="button" class="btn btn-primary" id="rc-txt">Descargar justificante</button>
+                    <button type="button" class="btn btn-sec" id="rc-ics">Añadir al calendario</button>
+                    <a class="btn btn-sec" id="rc-mail" href="mailto:">Enviar por correo</a>
+                    <button type="button" class="btn btn-sec" id="rc-copy">Copiar el código</button>
+                  </div>
+                  <p class="status" id="rc-status" role="status"></p>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Prueba que se puede guardar.</strong> Código único, día, hora y lugar, descargable.</li>
+              <li><strong>Tres vías.</strong> Archivo de texto, evento de calendario (.ics) y correo.</li>
+              <li><strong>Siguiente paso claro.</strong> Avisa de para qué sirve el código.</li>
+              <li><strong>Conectado con el caso 3.</strong> Si eliges día y hora en el calendario, el justificante los recoge.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- CASO 7 -->
+        <article class="caso" id="caso-7" aria-labelledby="t7">
+          <header class="caso-head">
+            <p class="eyebrow">Caso 7 de 7</p>
+            <h3 id="t7">Formulario: el lector de pantalla no anuncia los errores</h3>
+            <p class="dato">El 15 % de las personas usuarias tiene más de 65 años y varias usan lector de pantalla.</p>
+            <ul class="chips" aria-label="Principios aplicados">
+              <li>Nielsen 9 · Recuperarse de los errores</li>
+              <li>WCAG 3.3.1 · Identificar errores</li>
+              <li>WCAG 4.1.3 · Mensajes de estado</li>
+            </ul>
+          </header>
+          <div class="compare" data-ver="antes">
+            <div class="ver-sel" role="group" aria-label="Versión que se muestra">
+              <button type="button" data-v="antes" aria-pressed="true">Antes</button>
+              <button type="button" data-v="despues" aria-pressed="false">Después</button>
+            </div>
+            <section class="panel antes" aria-label="Antes, caso 7">
+              <h4 class="panel-t"><span class="badge bad">Antes</span> Errores solo visuales</h4>
+              <form class="old" id="f-antes" novalidate>
+                <p class="old-h">Datos del solicitante</p>
+                <div class="old-f"><label for="a-n">Nombre</label><input id="a-n" name="n" type="text"><span class="old-e" data-e="n"></span></div>
+                <div class="old-f"><label for="a-d">DNI/NIE</label><input id="a-d" name="d" type="text"><span class="old-e" data-e="d"></span></div>
+                <div class="old-f"><label for="a-c">Correo</label><input id="a-c" name="c" type="text"><span class="old-e" data-e="c"></span></div>
+                <button type="submit" class="old-btn">Enviar</button>
+              </form>
+              <div class="lector" aria-hidden="true">
+                <p class="lector-t">Lo que anuncia un lector de pantalla (simulación)</p>
+                <ol class="lector-log" id="log-antes"><li class="vacio">Pulsa Enviar con los campos vacíos.</li></ol>
+              </div>
+            </section>
+            <section class="panel despues" aria-label="Después, caso 7">
+              <h4 class="panel-t"><span class="badge good">Después</span> Errores anunciados y asociados</h4>
+              <form class="new" id="f-despues" novalidate>
+                <div id="d-resumen" class="resumen-err" role="alert" tabindex="-1" hidden></div>
+                <div class="field">
+                  <label for="d-n">Nombre y apellidos <span class="req">(obligatorio)</span></label>
+                  <input id="d-n" name="n" type="text" autocomplete="name" aria-describedby="d-n-msg">
+                  <p class="msg" id="d-n-msg"></p>
+                </div>
+                <div class="field">
+                  <label for="d-d">DNI o NIE <span class="req">(obligatorio)</span></label>
+                  <input id="d-d" name="d" type="text" autocomplete="off" aria-describedby="d-d-ayuda d-d-msg">
+                  <p class="ayuda" id="d-d-ayuda">Ejemplo: 12345678Z. Si tienes NIE, por ejemplo X1234567L.</p>
+                  <p class="msg" id="d-d-msg"></p>
+                </div>
+                <div class="field">
+                  <label for="d-c">Correo electrónico <span class="req">(obligatorio)</span></label>
+                  <input id="d-c" name="c" type="email" autocomplete="email" aria-describedby="d-c-ayuda d-c-msg">
+                  <p class="ayuda" id="d-c-ayuda">Te enviaremos el justificante a esta dirección.</p>
+                  <p class="msg" id="d-c-msg"></p>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Enviar datos</button>
+                <p class="status" id="d-ok" role="status"></p>
+              </form>
+              <div class="lector" aria-hidden="true">
+                <p class="lector-t">Lo que anuncia un lector de pantalla (simulación)</p>
+                <ol class="lector-log" id="log-despues"><li class="vacio">Pulsa Enviar datos con los campos vacíos.</li></ol>
+              </div>
+            </section>
+          </div>
+          <div class="cambios">
+            <h4>Qué cambia</h4>
+            <ul>
+              <li><strong>Resumen que se anuncia.</strong> Al enviar con errores, el foco pasa a un resumen con rol de alerta y enlaces a cada campo.</li>
+              <li><strong>Mensaje unido al campo.</strong> Cada error se asocia con <code>aria-describedby</code> y el campo se marca con <code>aria-invalid</code>.</li>
+              <li><strong>Mensajes que ayudan.</strong> Dicen qué falta y cómo corregirlo, no solo «campo no válido».</li>
+              <li><strong>Nada depende del color.</strong> El error lleva texto y un icono, además del borde rojo.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" id="metodo" aria-labelledby="h-metodo">
+      <div class="wrap">
+        <h2 id="h-metodo">Método: qué principio explica cada problema</h2>
+
+        <h3>1 · Heurísticas de Nielsen incumplidas</h3>
+        <table class="tabla">
+          <caption class="sr">Problemas y heurísticas de Nielsen</caption>
+          <thead><tr><th scope="col">Caso</th><th scope="col">Heurística que incumple</th><th scope="col">Cómo se resuelve</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1 · Identificación</th><td data-label="Heurística">2 · Relación entre el sistema y el mundo real; 8 · Diseño estético y minimalista</td><td data-label="Solución">Un camino recomendado y el resto plegado, con textos del día a día</td></tr>
+            <tr><th scope="row">2 · Error</th><td data-label="Heurística">9 · Ayudar a reconocer, diagnosticar y recuperarse de los errores</td><td data-label="Solución">Causa en lenguaje claro, tres acciones y teléfono; el código queda como detalle</td></tr>
+            <tr><th scope="row">3 · Calendario</th><td data-label="Heurística">1 · Visibilidad del estado del sistema; 6 · Reconocimiento antes que recuerdo</td><td data-label="Solución">Calendario con huecos por día, días sin citas rayados y horas agrupadas</td></tr>
+            <tr><th scope="row">4 · Botones</th><td data-label="Heurística">3 · Control y libertad del usuario; 5 · Prevención de errores</td><td data-label="Solución">Jerarquía visual, separación y diálogo de confirmación</td></tr>
+            <tr><th scope="row">5 · Pie en móvil</th><td data-label="Heurística">5 · Prevención de errores; 7 · Flexibilidad y eficiencia de uso</td><td data-label="Solución">Objetivos de 44 px, 8 px de separación y letra de 16 px</td></tr>
+            <tr><th scope="row">6 · Justificante</th><td data-label="Heurística">1 · Visibilidad del estado del sistema; 10 · Ayuda y documentación</td><td data-label="Solución">Justificante con código, descarga, calendario y correo</td></tr>
+            <tr><th scope="row">7 · Lector</th><td data-label="Heurística">9 · Recuperarse de los errores; 1 · Visibilidad del estado del sistema</td><td data-label="Solución">Resumen con foco, campos asociados y mensajes anunciados</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Se aplica también la heurística 4 · <strong>Consistencia y estándares</strong>: en toda la sede hay un solo botón principal por pantalla, las acciones secundarias se ven igual y los mensajes de error siguen el mismo patrón de tres partes (qué pasa, qué hacer, a quién llamar).</p>
+
+        <h3>2 · Ley de Hick en la identificación</h3>
+        <p>El tiempo de decisión crece con el número de opciones: <code>T = a + b · log₂(n + 1)</code>. Es un modelo teórico, no una medición.</p>
+        <div class="hick" role="group" aria-label="Comparación del coste de decisión según la ley de Hick">
+          <div class="hick-fila">
+            <p class="hick-t">Antes · 3 opciones al mismo nivel</p>
+            <div class="barra"><span style="--w: 100%"></span></div>
+            <p class="hick-v">log₂(3 + 1) = <strong>2</strong></p>
+          </div>
+          <div class="hick-fila">
+            <p class="hick-t">Después · 1 opción recomendada visible</p>
+            <div class="barra"><span style="--w: 50%"></span></div>
+            <p class="hick-v">log₂(1 + 1) = <strong>1</strong>, es decir, un 50 % menos de coste teórico</p>
+          </div>
+          <div class="hick-fila">
+            <p class="hick-t">Después · si abre «Otras formas»</p>
+            <div class="barra"><span style="--w: 79%"></span></div>
+            <p class="hick-v">log₂(2 + 1) ≈ <strong>1,58</strong>, aun así menor que 2</p>
+          </div>
+        </div>
+        <p>El rediseño no quita métodos, los ordena: lo más habitual, a la vista, y el resto, a un clic.</p>
+
+        <h3>3 · Ley de Fitts: tamaños y separaciones</h3>
+        <p>El tiempo para pulsar un objetivo depende de su tamaño y de su distancia: <code>T = a + b · log₂(D / W + 1)</code>. Un objetivo más ancho y más cercano al dedo se alcanza antes y con menos errores.</p>
+        <table class="tabla">
+          <caption class="sr">Tamaños y separaciones antes y después</caption>
+          <thead><tr><th scope="col">Elemento</th><th scope="col">Antes</th><th scope="col">Después</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Confirmar</th><td data-label="Antes">70 × 26 px, pegado a Cancelar</td><td data-label="Después">48 px de alto; ancho completo en móvil</td></tr>
+            <tr><th scope="row">Cancelar</th><td data-label="Antes">70 × 26 px, mismo color que Confirmar</td><td data-label="Después">Enlace de 48 px de alto, a 16 px de Confirmar</td></tr>
+            <tr><th scope="row">Enlaces del pie</th><td data-label="Antes">12 px de letra, unos 14 px de alto, 2 px de separación</td><td data-label="Después">16 px de letra, 44 px de alto, 8 px de separación</td></tr>
+            <tr><th scope="row">Días del calendario</th><td data-label="Antes">Filas de texto de unos 20 px</td><td data-label="Después">Celdas de 48 px de alto y entre 37 y 48 px de ancho según el móvil</td></tr>
+            <tr><th scope="row">Horas</th><td data-label="Antes">Texto dentro de una lista</td><td data-label="Después">Botones de 44 px de alto con 8 px de separación</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Reglas usadas: objetivos de al menos 44 px de alto (recomendación de WCAG 2.5.5, nivel AAA), nunca menos de 24 px (mínimo de WCAG 2.5.8, nivel AA), 8 px entre objetivos y 16 px entre una acción principal y una destructiva.</p>
+
+        <h3>4 · Accesibilidad con WCAG</h3>
+        <table class="tabla">
+          <caption class="sr">Criterios de WCAG, qué falla y cómo se corrige</caption>
+          <thead><tr><th scope="col">Principio</th><th scope="col">Criterio</th><th scope="col">Qué falla antes</th><th scope="col">Corrección</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Perceptible</th><td data-label="Criterio">1.4.1 Uso del color</td><td data-label="Qué falla antes">Los días sin citas se distinguen, si acaso, solo por el color</td><td data-label="Corrección">Rayado, guion y texto «sin citas» para lectores de pantalla</td></tr>
+            <tr><th scope="row">Perceptible</th><td data-label="Criterio">1.4.3 Contraste mínimo</td><td data-label="Qué falla antes">Gris claro sobre gris en textos pequeños</td><td data-label="Corrección">Contraste de al menos 4,5:1 en tema claro y oscuro</td></tr>
+            <tr><th scope="row">Perceptible</th><td data-label="Criterio">1.4.10 Reflujo</td><td data-label="Qué falla antes">Listas largas y texto pequeño en móvil</td><td data-label="Corrección">Diseño móvil primero, sin scroll lateral a 320 px</td></tr>
+            <tr><th scope="row">Operable</th><td data-label="Criterio">2.1.1 Teclado</td><td data-label="Qué falla antes">Lista de 60 huecos difícil de recorrer</td><td data-label="Corrección">Calendario con flechas, Inicio y Fin; orden de tabulación lógico</td></tr>
+            <tr><th scope="row">Operable</th><td data-label="Criterio">2.4.7 Foco visible</td><td data-label="Qué falla antes">Foco poco visible</td><td data-label="Corrección">Contorno de 3 px en todos los controles</td></tr>
+            <tr><th scope="row">Operable</th><td data-label="Criterio">2.5.8 Tamaño del objetivo</td><td data-label="Qué falla antes">Enlaces de 12 px muy juntos</td><td data-label="Corrección">44 px de alto y 8 px de separación</td></tr>
+            <tr><th scope="row">Comprensible</th><td data-label="Criterio">3.3.1 y 3.3.3 Errores</td><td data-label="Qué falla antes">«Campo no válido» y códigos técnicos</td><td data-label="Corrección">Mensajes que dicen qué falta y cómo corregirlo</td></tr>
+            <tr><th scope="row">Comprensible</th><td data-label="Criterio">3.3.4 Prevención de errores</td><td data-label="Qué falla antes">Cancelar sin confirmación</td><td data-label="Corrección">Diálogo que pregunta antes de cancelar</td></tr>
+            <tr><th scope="row">Robusto</th><td data-label="Criterio">4.1.2 Nombre, función y valor</td><td data-label="Qué falla antes">Campos sin estado de error asociado</td><td data-label="Corrección"><code>aria-invalid</code>, <code>aria-describedby</code> y <code>aria-pressed</code></td></tr>
+            <tr><th scope="row">Robusto</th><td data-label="Criterio">4.1.3 Mensajes de estado</td><td data-label="Qué falla antes">El lector no anuncia errores ni confirmaciones</td><td data-label="Corrección">Regiones <code>role="alert"</code> y <code>role="status"</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sec sec-alt" id="test" aria-labelledby="h-test">
+      <div class="wrap">
+        <h2 id="h-test">Test de usabilidad para comprobar la mejora</h2>
+        <p class="intro">Antes de dar el rediseño por bueno hay que medirlo con personas reales. Este es el plan.</p>
+
+        <h3>Participantes</h3>
+        <ul class="lista">
+          <li><strong>De 6 a 8 personas.</strong> Con 5 a 8 se detecta la mayoría de los problemas graves de cada ronda.</li>
+          <li><strong>Perfil mezclado.</strong> Al menos 2 de más de 65 años, 1 que use lector de pantalla (NVDA o VoiceOver) y 1 que use solo el móvil.</li>
+          <li><strong>Sesión.</strong> 45 minutos por persona, con consentimiento informado. Se pide que piensen en voz alta y quien modera anota todo sin ayudar.</li>
+        </ul>
+
+        <h3>Tres tareas</h3>
+        <table class="tabla">
+          <caption class="sr">Tareas del test, métricas y umbrales</caption>
+          <thead><tr><th scope="col">Tarea</th><th scope="col">Qué se pide</th><th scope="col">Métricas</th><th scope="col">Umbral de éxito</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">T1 · Pedir cita</th><td data-label="Qué se pide">Identificarte, elegir el primer día con huecos de la semana próxima y confirmar</td><td data-label="Métricas">Éxito sin ayuda, tiempo, errores</td><td data-label="Umbral de éxito">Al menos el 85 % de éxito; mediana de 3 minutos o menos; no más de 1 error</td></tr>
+            <tr><th scope="row">T2 · Recuperarse de un fallo</th><td data-label="Qué se pide">El certificado falla: entrar por otra vía</td><td data-label="Métricas">Éxito, tiempo desde el error, clics</td><td data-label="Umbral de éxito">Al menos el 90 % de éxito en menos de 1 minuto</td></tr>
+            <tr><th scope="row">T3 · Justificante y cancelación</th><td data-label="Qué se pide">Descargar el justificante y cancelar la cita</td><td data-label="Métricas">Éxito, errores, cancelaciones accidentales</td><td data-label="Umbral de éxito">Al menos el 85 % de éxito y ninguna cancelación accidental</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Métricas y criterio de éxito global</h3>
+        <ul class="lista">
+          <li><strong>Eficacia.</strong> Porcentaje de tareas terminadas sin ayuda.</li>
+          <li><strong>Eficiencia.</strong> Tiempo por tarea y número de errores.</li>
+          <li><strong>Satisfacción.</strong> Cuestionario SUS de 10 preguntas; objetivo de 80 puntos o más (la media del sector ronda los 68).</li>
+          <li><strong>Criterio medible.</strong> Bajar el abandono del <strong>38 % al 15 % o menos</strong> en la analítica, comprobado durante las 4 semanas siguientes a publicar el rediseño, y que el test cumpla los umbrales de las tres tareas.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" id="wireframes" aria-labelledby="h-wf">
+      <div class="wrap">
+        <h2 id="h-wf">Bocetos de texto de las pantallas nuevas</h2>
+        <p class="intro">Primero se dibuja en texto para discutir la estructura. Las demos de arriba son el resultado.</p>
+        <div class="wf-grid">
+          <figure class="wf">
+            <figcaption>Selección de hueco (móvil)</figcaption>
+<pre tabindex="0"><code>┌────────────────────────────────┐
+│ Cerverolandia              [≡] │
+├────────────────────────────────┤
+│ Paso 2 de 3 · Elige tu hueco   │
+│ ████████████░░░░░░             │
+│                                │
+│ [‹]   diciembre de 2026   [›]  │
+│  L   M   X   J   V   S   D     │
+│ [14][15][16][17][18] ░░  ░░    │
+│  8   5   12  2!  9   —   —     │
+│                                │
+│ Lunes 14 de diciembre          │
+│ Mañana                         │
+│ [09:00] [09:30] [10:00]        │
+│ Tarde                          │
+│ [16:00] [16:30]                │
+│                                │
+│ Elegida: lunes 14, 10:00       │
+│ [      Continuar (48 px)     ] │
+│  Volver                        │
+├────────────────────────────────┤
+│ Aviso legal  Accesibilidad ... │
+└────────────────────────────────┘</code></pre>
+          </figure>
+          <figure class="wf">
+            <figcaption>Confirmación (móvil)</figcaption>
+<pre tabindex="0"><code>┌────────────────────────────────┐
+│ Cerverolandia              [≡] │
+├────────────────────────────────┤
+│ Paso 3 de 3 · Confirma         │
+│ ██████████████████             │
+│                                │
+│ Empadronamiento                │
+│ Lunes 14 de diciembre, 10:00   │
+│ Oficina de Atención Ciudadana  │
+│                                │
+│ [     Confirmar cita (48 px) ] │
+│                                │
+│        Cancelar la cita        │
+│                                │
+│ ── después de confirmar ────── │
+│ ✓ Cita confirmada              │
+│ Código: CER-20261214-1000      │
+│ [Descargar justificante]       │
+│ [Añadir al calendario]         │
+│ [Enviar por correo]            │
+│ Guarda el código para cambiar  │
+│ o cancelar la cita.            │
+└────────────────────────────────┘</code></pre>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot-site">
+    <div class="wrap">
+      <p class="foot-t"><strong>Cerverolandia</strong> es un ayuntamiento ficticio. Esta web es un proyecto académico sobre usabilidad y accesibilidad. Los datos del caso (38 % de abandono, 15 % de mayores de 65 años) proceden del enunciado del ejercicio.</p>
+      <ul class="foot" aria-label="Enlaces del pie">
+        <li><a href="#inicio">Volver arriba</a></li>
+        <li><a href="#casos">Los siete casos</a></li>
+        <li><a href="#metodo">Método</a></li>
+        <li><a href="#test">Test de usabilidad</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
